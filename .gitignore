@@ -6,6 +6,5 @@ coverage/
 test/data/extended/
 esm
 .eslintcache
-esm_*/
 .claude/settings.local.json
 .claude/worktrees/

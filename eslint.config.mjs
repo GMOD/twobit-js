@@ -10,14 +10,8 @@ export default defineConfig(
       'dist/**/*',
       // gitignored, and eslint does not read .gitignore
       'coverage/**',
-      'esm_*/*',
       '*.js',
       '*.mjs',
-      // the benchmarks import esm_branch1/ and esm_branch2/, which
-      // scripts/build-both-branches.sh generates from two arbitrary branches.
-      // They are absent in a clean checkout, so neither eslint nor
-      // tsconfig.lint.json can resolve this file — keep it out of both.
-      'benchmarks/*',
       // agent worktrees are whole checkouts of this repo living inside it, so
       // without this eslint lints every one of them against the root
       // tsconfig.lint.json and fails on files that are not in it. gitignored,
