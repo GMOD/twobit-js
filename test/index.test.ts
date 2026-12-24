@@ -355,3 +355,13 @@ test('a name the file does not have is undefined, even an Object member', async 
     expect(await t.getSequenceSize(name)).toBe(undefined)
   }
 })
+
+test('a file cut short inside the bases rejects rather than returning fewer', async () => {
+  const whole = await new LocalFile('test/data/volvox.2bit').readFile()
+  const cut = new TwoBitFile({
+    filehandle: new BlobFile(new Blob([new Uint8Array(whole.subarray(0, -1))])),
+  })
+  // ctgB is the last record in the file
+  await expect(cut.getSequence('ctgB')).rejects.toThrow(/truncated/)
+  expect(await cut.getSequence('ctgB', 0, 6000)).toHaveLength(6000)
+})

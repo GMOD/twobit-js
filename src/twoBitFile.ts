@@ -301,12 +301,17 @@ export default class TwoBitFile {
       return ''
     }
 
-    const baseBytesLen = Math.ceil((end - regionStart) / 4) + 1
     const baseBytesOffset = Math.floor(regionStart / 4)
+    const baseBytesLen = Math.ceil(end / 4) - baseBytesOffset
     const buffer = await this.filehandle.read(
       baseBytesLen,
       record.dnaPosition + baseBytesOffset,
     )
+    if (buffer.length < baseBytesLen) {
+      throw new Error(
+        `.2bit file is truncated: sequence "${seqName}" ends before base ${String(end)}`,
+      )
+    }
 
     const scanN = makeBlockScanner(record.nBlocks, regionStart)
     const scanMask = makeBlockScanner(record.maskBlocks, regionStart)
