@@ -24,8 +24,8 @@ stored token). The publish job needs `id-token: write` permissions; npm
 attaches provenance automatically under trusted publishing.
 
 twobit-js is already configured for trusted publishing. To set up a new package,
-run `npm trust github <pkg> --file publish.yml --repo GMOD/<repo>` (requires
-npm >=11.10.0 and 2FA).
+run `npm trust github <pkg> --file publish.yml --repo GMOD/<repo> --allow-publish` (requires
+npm >=11.15.0 and 2FA).
 
 Once npm publish succeeds, the `release` job creates the GitHub release for the
 tag, taking its notes from that version's CHANGELOG.md section.
