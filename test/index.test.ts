@@ -347,3 +347,11 @@ test('T_ko first 100 bases match expected', async () => {
     'ATGATCCTCGACACTGACTACATAACCGAGGATGGAAAGCCTGTCATAAGAATTTTCAAGAAGGAAAACGGCGAGTTTAAGATTGAGTACGACCGGACTT',
   )
 })
+
+test('a name the file does not have is undefined, even an Object member', async () => {
+  const t = new TwoBitFile({ path: 'test/data/foo.2bit' })
+  for (const name of ['constructor', 'toString', '__proto__']) {
+    expect(await t.getSequence(name)).toBe(undefined)
+    expect(await t.getSequenceSize(name)).toBe(undefined)
+  }
+})

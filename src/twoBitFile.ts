@@ -193,6 +193,13 @@ export default class TwoBitFile {
     return Object.fromEntries(entries)
   })
 
+  // the index is a plain object: a name like `constructor` or `toString` is
+  // only in the file if it is the object's own key
+  private async getSequenceOffset(seqName: string) {
+    const index = await this.getIndex()
+    return Object.hasOwn(index, seqName) ? index[seqName] : undefined
+  }
+
   /**
    * @returns array of sequence names in the file
    */
@@ -227,8 +234,7 @@ export default class TwoBitFile {
    * @returns sequence length, or undefined if it is not in the file
    */
   async getSequenceSize(seqName: string) {
-    const index = await this.getIndex()
-    const offset = index[seqName]
+    const offset = await this.getSequenceOffset(seqName)
     return offset === undefined ? undefined : this.getSequenceSizeAt(offset)
   }
 
@@ -281,8 +287,7 @@ export default class TwoBitFile {
     if (regionStart < 0) {
       throw new TypeError('regionStart cannot be less than 0')
     }
-    const index = await this.getIndex()
-    const offset = index[seqName]
+    const offset = await this.getSequenceOffset(seqName)
     if (offset === undefined) {
       return undefined
     }
