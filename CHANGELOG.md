@@ -1,3 +1,26 @@
+## [6.0.15](https://github.com/GMOD/twobit-js/compare/v6.0.14...v6.0.15) (2026-12-26)
+
+### Bug Fixes
+
+- A sequence name like "constructor" that is not in the file read at a garbage offset instead of returning undefined ([67a9d2f](https://github.com/GMOD/twobit-js/commit/67a9d2f10738e76e7ce190dc7468f4abe75275d6))
+- A truncated file gave a sequence shorter than the range asked for, or a TypeError ([5bbae5a](https://github.com/GMOD/twobit-js/commit/5bbae5a69a1f90af1766c63d5d941c8596b88eda))
+
+### Chores
+
+- Drop the vitest benchmark ([32d7bbf](https://github.com/GMOD/twobit-js/commit/32d7bbf76ee6db144941d657ee303792c7ce112a))
+- Drop persisted checkout credentials and the publish job's cache ([3c446a8](https://github.com/GMOD/twobit-js/commit/3c446a8a260a22f4f821a1564bab2873f432230d))
+
+### Documentation
+
+- Npm trust needs --allow-publish and npm 11.15 ([bce2ee7](https://github.com/GMOD/twobit-js/commit/bce2ee77b1bca8e787196f73fa94c00bfd4ffca0))
+
+### Other Changes
+
+- Rewrite AI-writing tropes in README and docs ([492f1da](https://github.com/GMOD/twobit-js/commit/492f1dafc3a6b1b13ec5127688d6f8b7c771eed0))
+- Restore wording the tropes rewrite changed without a trope ([5c76521](https://github.com/GMOD/twobit-js/commit/5c76521085987c5ed60b06549b44e248846074f5))
+- Trim README, move read-path detail to the API doc ([ebe0f7e](https://github.com/GMOD/twobit-js/commit/ebe0f7ecba9771b5d00558be48d6c389233d3286))
+- Bump deps, drop unused dev deps and stale ignores ([69845c2](https://github.com/GMOD/twobit-js/commit/69845c23a48eac0d06ee5efe514497eaf9cd073d))
+
 ## [6.0.14](https://github.com/GMOD/twobit-js/compare/v6.0.13...v6.0.14) (2026-10-11)
 
 ### Tests

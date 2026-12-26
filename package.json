@@ -1,6 +1,6 @@
 {
   "name": "@gmod/twobit",
-  "version": "6.0.14",
+  "version": "6.0.15",
   "packageManager": "pnpm@11.15.1",
   "description": "Read .2bit files in node or webpack",
   "license": "MIT",
